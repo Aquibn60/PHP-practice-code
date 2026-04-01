@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Registration form </h1>
+    <br>
+    <form method="post" action="form.php">
+       Name: <input type="text" placeholder="enter name" name="name" required><br><br>
+       Email:<input type="email" placeholder="enter email" name="email"  required><br><br>
+       Password:<input type="password" placeholder="password"name="password" required><br><br>
+       DOB:<input type="date" placeholder="enter date of birth" name="dob" required><br><br>
+       Gender: Male<input type="radio" name="gender">
+       Female<input type="radio" name="gender"><br><br>
+       Courses: c++<input type="checkbox" name="courses[]">
+       java<input type="checkbox" name="courses[]">
+       python<input type="checkbox" name="courses[]">
+       Dsa<input type="checkbox" name="courses[]"><br><br>
+       <button type = "submit" name="submit">submit</button>
+    </form>
+</body>
+</html>

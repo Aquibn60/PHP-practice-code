@@ -1,0 +1,38 @@
+<?php
+
+$quantity = 10;
+$price = 50;
+
+// Anonymous function
+$Total = function($quantity, $price) {
+    return $quantity * $price;
+};
+
+// Arrow function (If PHP < 7.4, replace this with normal function below)
+$discount = fn($total) => $total - ($total * 0.10);
+
+// GST function
+function gst($total) {
+    $rate = 0.18;
+    return $total + ($total * $rate);
+}
+
+// Display function (no parameters)
+function display() {
+    global $quantity, $price, $Total, $discount;
+
+    $subtotal = $Total($quantity, $price);
+    $discountedAmount = $discount($subtotal);
+    $finalAmount = gst($discountedAmount);
+
+    echo "----- FINAL BILL -----<br>";
+    echo "Quantity: " . $quantity . "<br>";
+    echo "Price per item: ₹" . $price . "<br>";
+    echo "Subtotal: ₹" . $subtotal . "<br>";
+    echo "After Discount: ₹" . $discountedAmount . "<br>";
+    echo "Final Amount (Including GST): ₹" . $finalAmount . "<br>";
+}
+
+display();
+
+?>
